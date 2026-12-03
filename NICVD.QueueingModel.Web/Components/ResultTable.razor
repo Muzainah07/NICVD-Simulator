@@ -1,0 +1,44 @@
+@namespace NICVD.QueueingModel.Web.Components
+
+<section class="table-card">
+    @if (!string.IsNullOrWhiteSpace(Title))
+    {
+        <div class="chart-heading">
+            <h3>@Title</h3>
+            @if (!string.IsNullOrWhiteSpace(Subtitle))
+            {
+                <p>@Subtitle</p>
+            }
+        </div>
+    }
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    @foreach (string column in Columns)
+                    {
+                        <th scope="col">@column</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (IReadOnlyList<string> row in Rows)
+                {
+                    <tr>
+                        @foreach (string value in row)
+                        {
+                            <td>@value</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public string Subtitle { get; set; } = "";
+    [Parameter] public IReadOnlyList<string> Columns { get; set; } = Array.Empty<string>();
+    [Parameter] public IReadOnlyList<IReadOnlyList<string>> Rows { get; set; } = Array.Empty<IReadOnlyList<string>>();
+}

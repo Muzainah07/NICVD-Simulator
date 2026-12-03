@@ -1,0 +1,11 @@
+@namespace NICVD.QueueingModel.Web.Components
+
+<text class="@CssClass" x="@X" y="@Y" text-anchor="@Anchor">@ChildContent</text>
+
+@code {
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter] public string X { get; set; } = "0";
+    [Parameter] public string Y { get; set; } = "0";
+    [Parameter] public string Anchor { get; set; } = "start";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

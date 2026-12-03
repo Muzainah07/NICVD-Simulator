@@ -17,7 +17,17 @@ public static class DataLoader
         if (!File.Exists(path))
             throw new FileNotFoundException($"File not found: {path}");
 
-        var lines = File.ReadAllLines(path).Where(l => !string.IsNullOrWhiteSpace(l)).ToList();
+        return ReadCsv(new StringReader(File.ReadAllText(path)));
+    }
+
+    public static (string[] Headers, List<string[]> Rows) ReadCsv(TextReader reader)
+    {
+        var lines = new List<string>();
+        string? line;
+        while ((line = reader.ReadLine()) != null)
+            if (!string.IsNullOrWhiteSpace(line))
+                lines.Add(line);
+
         if (lines.Count < 2)
             throw new InvalidDataException("The file needs a header row and at least one data row.");
 

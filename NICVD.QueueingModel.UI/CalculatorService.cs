@@ -280,8 +280,18 @@ internal static class CalculatorService
 
     public static CalculatorCsvData ReadCsv(string path)
     {
-        var (headers, rows) = DataLoader.ReadCsv(path);
+        return ReadCsv(DataLoader.ReadCsv(path));
+    }
 
+    public static CalculatorCsvData ReadCsvContent(string csvContent)
+    {
+        return ReadCsv(DataLoader.ReadCsv(new StringReader(csvContent)));
+    }
+
+    private static CalculatorCsvData ReadCsv(
+        (string[] Headers, List<string[]> Rows) data)
+    {
+        var (headers, rows) = data;
         int arrival = Find(headers, "arrival");
         int start = Find(headers, "start");
         int end = Find(headers, "end");

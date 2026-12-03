@@ -1,0 +1,480 @@
+@page "/"
+@namespace NICVD.QueueingModel.Web.Pages
+@using NICVD.QueueingModel.Web.Components
+@using QueueSim.Logic
+@using QueueingModel
+
+<PageTitle>NICVD Queueing Model</PageTitle>
+
+<div class="app-shell">
+    <header class="mobile-header">
+        <button class="brand brand-mobile" @onclick='() => Navigate("Home")' aria-label="Go to home">
+            <span class="brand-mark">N</span><span>NICVD <small>OPD QUEUEING</small></span>
+        </button>
+        <button class="menu-toggle" @onclick="ToggleMobileNav" aria-label="Toggle navigation" aria-expanded="@_mobileNavOpen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <aside class="sidebar @(_mobileNavOpen ? "nav-open" : "")">
+        <button class="brand" @onclick='() => Navigate("Home")'>
+            <span class="brand-mark">N</span>
+            <span>NICVD <small>OPD QUEUEING</small></span>
+        </button>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <button class='nav-item @(_activeTab == "Home" ? "selected" : "")' @onclick='() => Navigate("Home")'>
+                <span class="nav-icon">⌂</span>Overview
+            </button>
+            <button class='nav-item @(_activeTab == "Analysis" ? "selected" : "")' @onclick='() => Navigate("Analysis")'>
+                <span class="nav-icon">◫</span>Analysis
+            </button>
+            <button class='nav-item @(_activeTab == "Calculator" ? "selected" : "")' @onclick='() => Navigate("Calculator")'>
+                <span class="nav-icon">∑</span>Calculator
+            </button>
+            <button class='nav-item @(_activeTab == "Simulator" ? "selected" : "")' @onclick='() => Navigate("Simulator")'>
+                <span class="nav-icon">↗</span>Simulator
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            <div><strong>Queueing Model</strong><small>Research workspace · Group 01</small></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="topbar">
+            <div><span class="eyebrow">NICVD · OUTPATIENT DEPARTMENT</span><span class="breadcrumb"> / @_activeTab</span></div>
+            <span class="topbar-tag"><span class="status-dot"></span> C# simulation engine</span>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(_statusMessage))
+        {
+            <div class="notice @_statusKind" role="status">@_statusMessage</div>
+        }
+
+        @if (_activeTab == "Home")
+        {
+            <section class="page-section welcome">
+                <div class="page-heading">
+                    <span class="eyebrow">HEALTHCARE ANALYTICS</span>
+                    <h1>NICVD Outpatient Department (OPD)</h1>
+                    <p class="lead">Queueing Model and Simulation System</p>
+                    <p>Our project focuses on modeling and simulating the Outpatient Department of the National Institute of Cardiovascular Diseases (NICVD). We analyze patient arrivals, service times, waiting times, and overall system performance using queueing theory. The application evaluates single-server queueing models and uses the Chi-Square Goodness-of-Fit test to identify which theoretical model best represents the observed patient data.</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="button primary" @onclick='() => Navigate("Analysis")'>Open analysis <span>→</span></button>
+                    <button class="button secondary" @onclick='() => Navigate("Simulator")'>Run a simulation</button>
+                </div>
+                <section class="card group-card">
+                    <span class="eyebrow">PROJECT GROUP</span>
+                    <strong>GROUP NUMBER <b>01</b></strong>
+                    <span>Queueing Model and Stochastic Simulation</span>
+                </section>
+                <section class="card project-details">
+                    <div class="section-heading"><div><span class="eyebrow">PROJECT DETAILS</span><h2>About this project</h2></div></div>
+                    <p>The Analysis workspace loads patient records and performs the existing chi-square goodness-of-fit analysis. The Calculator supports M/M/1, M/G/1, G/G/1, M/M/2, M/G/2, and G/G/2 models with manual parameters, CSV records, or generated samples. The Simulator runs the original C# discrete-event engine with configurable arrival and service distributions, multiple servers, FIFO or priority discipline, and preemption.</p>
+                    <div class="project-points">
+                        <div><strong>Data analysis</strong><span>Arrival and service statistics, fitted distributions, and patient records.</span></div>
+                        <div><strong>Queue calculations</strong><span>Utilization, queue length, waiting time, time in system, and model formulas.</span></div>
+                        <div><strong>Simulation outputs</strong><span>Queue and event timelines, service Gantt chart, server comparisons, and recommendations.</span></div>
+                    </div>
+                </section>
+                <div class="feature-grid">
+                    <button class="feature-card" @onclick='() => Navigate("Analysis")'>
+                        <span class="feature-icon teal">◫</span><span class="feature-title">Analysis</span>
+                        <span class="feature-copy">Explore patient records, chi-square distribution tests, and steady-state queue metrics.</span>
+                        <span class="feature-link">View analysis →</span>
+                    </button>
+                    <button class="feature-card" @onclick='() => Navigate("Calculator")'>
+                        <span class="feature-icon blue">∑</span><span class="feature-title">Calculator</span>
+                        <span class="feature-copy">Calculate M/M/1, M/G/1, G/G/1, M/M/2, M/G/2, and G/G/2 queues.</span>
+                        <span class="feature-link">Open calculator →</span>
+                    </button>
+                    <button class="feature-card" @onclick='() => Navigate("Simulator")'>
+                        <span class="feature-icon violet">↗</span><span class="feature-title">Stochastic simulator</span>
+                        <span class="feature-copy">Configure arrivals, service, servers, priority, preemption, and compare scenarios.</span>
+                        <span class="feature-link">Open simulator →</span>
+                    </button>
+                </div>
+                <section class="card team-card">
+                    <div class="section-heading"><div><span class="eyebrow">GROUP NUMBER 01</span><h2>Project team</h2></div></div>
+                    <div class="team-grid">
+                        @{
+                            string[] members = { "Muzainah Faisal", "Madiha Faheem", "Umaima Khan", "Omama Fatima", "Tehreem Fatima", "Aiman Kaleem", "Laiba Nazeer", "M. Usman Tahir Khan", "Muhammad Izan" };
+                        }
+                        @for (int index = 0; index < members.Length; index++)
+                        {
+                            <div class="team-member"><span class="team-index">@((index + 1).ToString("00"))</span>@members[index]</div>
+                        }
+                    </div>
+                    <p class="team-footer">Use the left navigation to explore patient analysis, queue calculations, and stochastic simulation.</p>
+                </section>
+            </section>
+        }
+        else if (_activeTab == "Analysis")
+        {
+            <section class="page-section">
+                <div class="page-heading">
+                    <span class="eyebrow">PATIENT DATA · GOODNESS-OF-FIT</span>
+                    <h1>Queueing Analysis</h1>
+                    <p>Analyze arrival and service distributions, select a queue model, and inspect the existing formulas.</p>
+                </div>
+                <section class="card upload-card">
+                    <div class="upload-copy"><span class="feature-icon teal">⇧</span><div><h2>Patient data</h2><p>CSV headers must include arrival, start, and end columns.</p></div></div>
+                    <label class="button secondary file-button">Choose CSV<InputFile OnChange="LoadAnalysisFile" accept=".csv,text/csv" /></label>
+                    <span class="file-name">@_analysisFileName</span>
+                </section>
+
+                @if (_analysisData is null)
+                {
+                    <section class="card empty-card"><h2>Load patient records to begin</h2><p>Use a CSV with numeric arrival, service start, and service end columns.</p></section>
+                }
+                else
+                {
+                    <section class="card analysis-status">
+                        <div class="status-heading">
+                            <div><span class="eyebrow">MODEL SELECTOR</span><h2>Distribution-based model selection</h2></div>
+                            <span class="pill @(_analysisData.Decision.Model == SelectedAnalysisModel ? "pill-good" : "pill-muted")">
+                                @(_analysisData.Decision.Model == SelectedAnalysisModel ? "Model Fits" : "Different model selected")
+                            </span>
+                        </div>
+                        <p>@AnalysisSelectionSummary</p>
+                        <label class="field-label model-select-label">Queueing model
+                            <select class="field-control compact-field" @bind="_analysisModel">
+                                <option value="M/M/1">M/M/1</option><option value="M/G/1">M/G/1</option><option value="G/G/1">G/G/1</option>
+                            </select>
+                        </label>
+                    </section>
+
+                    <div class="metric-grid analysis-metrics">
+                        <div class="metric-card"><span>Utilisation ρ</span><strong>@AnalysisMetricValues[0]</strong></div>
+                        <div class="metric-card"><span>Average queue Lq</span><strong>@AnalysisMetricValues[1]</strong></div>
+                        <div class="metric-card"><span>Queue wait Wq</span><strong>@AnalysisMetricValues[2]</strong></div>
+                        <div class="metric-card"><span>System time W</span><strong>@AnalysisMetricValues[3]</strong></div>
+                        <div class="metric-card"><span>Average system L</span><strong>@AnalysisMetricValues[4]</strong></div>
+                    </div>
+
+                    <section class="card">
+                        <div class="section-heading"><div><span class="eyebrow">STEADY-STATE PERFORMANCE</span><h2>Queue performance</h2></div></div>
+                        @if (AnalysisMetrics is null)
+                        {
+                            <div class="notice warning">The system is unstable for the selected model. Steady-state queue metrics are not calculated.</div>
+                        }
+                        else
+                        {
+                            <MiniChart Title="Queue performance metrics" Subtitle="Utilization is shown as a percentage; other measures use the project formulas." XLabel="Metric index" YLabel="Value" Points="AnalysisMetricPoints" Bars="true" />
+                        }
+                        <pre class="formula-note">@AnalysisCalculationDetails</pre>
+                    </section>
+
+                    <div class="two-column">
+                        <div>
+                            <div class="field-label">Arrival distribution</div>
+                            <select class="field-control" @bind="_arrivalFitName">
+                                @foreach (global::QueueingModel.FitResult fit in _analysisData.ArrivalAnalysis.Fits)
+                                {
+                                    <option value="@fit.Distribution.Name">@fit.Distribution.Name</option>
+                                }
+                            </select>
+                            <FitChart Title="Inter-arrival-time frequency" Fit="ArrivalFit" />
+                        </div>
+                        <div>
+                            <div class="field-label">Service distribution</div>
+                            <select class="field-control" @bind="_serviceFitName">
+                                @foreach (global::QueueingModel.FitResult fit in _analysisData.ServiceAnalysis.Fits)
+                                {
+                                    <option value="@fit.Distribution.Name">@fit.Distribution.Name</option>
+                                }
+                            </select>
+                            <FitChart Title="Service-time frequency" Fit="ServiceFit" />
+                        </div>
+                    </div>
+
+                    <ResultTable Title="Chi-square distribution analysis"
+                                 Subtitle="Observed and expected counts, contribution, test statistic, and decision from the existing C# analysis."
+                                 Columns="@(new[] { "Variable", "Distribution", "Bin", "Observed", "Expected", "Contribution", "χ²", "df", "α", "Critical", "P-value", "Decision" })"
+                                 Rows="@(FitTableRows().ToArray())" />
+                    <ResultTable Title="Patient records" Subtitle="@($"Source: {_analysisFileName}")"
+                                 Columns="PatientColumns" Rows="PatientRows" />
+                }
+            </section>
+        }
+        else if (_activeTab == "Calculator")
+        {
+            <section class="page-section">
+                <div class="page-heading">
+                    <span class="eyebrow">QUEUEING FORMULAS · EVENT SIMULATION</span>
+                    <h1>Queueing Calculator</h1>
+                    <p>Calculate with manual parameters, uploaded customer records, or reproducible generated data.</p>
+                </div>
+                <section class="card">
+                    <div class="section-heading"><div><span class="eyebrow">CONFIGURATION</span><h2>Calculation inputs</h2></div></div>
+                    <div class="form-grid">
+                        <label class="form-field"><span>Queueing model</span>
+                            <select class="field-control" @bind="_calculatorModel" @bind:after="OnCalculatorModelChanged">
+                                @foreach (string model in CalculatorModels) { <option value="@model">@model</option> }
+                            </select>
+                        </label>
+                        <label class="form-field"><span>Input method</span>
+                            <select class="field-control" @bind="_calculatorInput" @bind:after="OnCalculatorInputChanged">
+                                <option>Manual parameters</option><option>Upload CSV</option><option>Random data generation</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    @if (_calculatorInput == "Manual parameters")
+                    {
+                        <div class="form-grid">
+                            <label class="form-field"><span>Mean inter-arrival time (minutes)</span><input class="field-control" type="number" step="any" min="0.01" @bind="_calcGap" @bind:after="CalculatorSettingsChanged" /></label>
+                            <label class="form-field"><span>Mean service time (minutes)</span><input class="field-control" type="number" step="any" min="0.01" @bind="_calcService" @bind:after="CalculatorSettingsChanged" /></label>
+                            <label class="form-field"><span>Arrival coefficient of variation (Ca)</span><input class="field-control" type="number" step="any" min="0" @bind="_calcArrivalCv" @bind:after="CalculatorSettingsChanged" /></label>
+                            <label class="form-field"><span>Service coefficient of variation (Cs)</span><input class="field-control" type="number" step="any" min="0" @bind="_calcServiceCv" @bind:after="CalculatorSettingsChanged" /></label>
+                        </div>
+                        <p class="helper-text">Formulas are evaluated by the existing QueueingModel C# library. Multi-server models use the project’s Erlang-C or Allen–Cunneen implementations.</p>
+                    }
+                    else if (_calculatorInput == "Upload CSV")
+                    {
+                        <div class="upload-inline">
+                            <label class="button secondary file-button">Choose customer CSV<InputFile OnChange="LoadCalculatorFile" accept=".csv,text/csv" /></label>
+                            <span class="helper-text">Headers must include arrival, start, and end. The loaded records are used for both the formula calculation and event simulation.</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-grid">
+                            <label class="form-field"><span>Customers to generate</span><input class="field-control" type="number" min="1" max="1000000" @bind="_calcCustomers" @bind:after="CalculatorSettingsChanged" /></label>
+                            @if (_calculatorModel.EndsWith("/2", StringComparison.Ordinal))
+                            {
+                                <label class="form-field"><span>Number of servers</span><input class="field-control" type="number" min="1" max="2" @bind="_calcServers" /></label>
+                            }
+                            @if (_calculatorModel.StartsWith("G/G", StringComparison.Ordinal))
+                            {
+                                <label class="form-field"><span>Arrival-time distribution</span><select class="field-control" @bind="_calcArrivalDistribution"><option value="M">Exponential</option><option value="D">Geometric</option><option value="U">Uniform</option><option value="N">Normal</option><option value="E">Erlang</option></select></label>
+                                @if (_calcArrivalDistribution == "M") { <label class="form-field"><span>Arrival exponential rate λ</span><input class="field-control" type="number" step="any" @bind="_calcArrivalRate" /></label> }
+                                else if (_calcArrivalDistribution == "D") { <label class="form-field"><span>Arrival geometric mean (minutes)</span><input class="field-control" type="number" step="any" @bind="_calcArrivalGeometricMean" /></label> }
+                                else if (_calcArrivalDistribution == "U") { <label class="form-field"><span>Arrival uniform minimum</span><input class="field-control" type="number" step="any" @bind="_calcArrivalMin" /></label><label class="form-field"><span>Arrival uniform maximum</span><input class="field-control" type="number" step="any" @bind="_calcArrivalMax" /></label> }
+                                else if (_calcArrivalDistribution == "N") { <label class="form-field"><span>Arrival normal mean</span><input class="field-control" type="number" step="any" @bind="_calcArrivalMean" /></label><label class="form-field"><span>Arrival normal SD</span><input class="field-control" type="number" step="any" @bind="_calcArrivalStd" /></label> }
+                                else { <label class="form-field"><span>Arrival Erlang mean</span><input class="field-control" type="number" step="any" @bind="_calcArrivalErlangMean" /></label><label class="form-field"><span>Arrival Erlang shape</span><input class="field-control" type="number" min="1" @bind="_calcArrivalShape" /></label> }
+                            }
+                            @if (_calculatorModel.Contains("/G/", StringComparison.Ordinal))
+                            {
+                                <label class="form-field"><span>Service-time distribution</span><select class="field-control" @bind="_calcServiceDistribution"><option value="M">Exponential</option><option value="D">Geometric</option><option value="U">Uniform</option><option value="N">Normal</option><option value="E">Erlang</option></select></label>
+                                @if (_calcServiceDistribution == "M") { <label class="form-field"><span>Service exponential rate μ</span><input class="field-control" type="number" step="any" @bind="_calcServiceRate" /></label> }
+                                else if (_calcServiceDistribution == "D") { <label class="form-field"><span>Service geometric mean (minutes)</span><input class="field-control" type="number" step="any" @bind="_calcServiceGeometricMean" /></label> }
+                                else if (_calcServiceDistribution == "U") { <label class="form-field"><span>Service uniform minimum</span><input class="field-control" type="number" step="any" @bind="_calcServiceMin" /></label><label class="form-field"><span>Service uniform maximum</span><input class="field-control" type="number" step="any" @bind="_calcServiceMax" /></label> }
+                                else if (_calcServiceDistribution == "N") { <label class="form-field"><span>Service normal mean</span><input class="field-control" type="number" step="any" @bind="_calcServiceMean" /></label><label class="form-field"><span>Service normal SD</span><input class="field-control" type="number" step="any" @bind="_calcServiceStd" /></label> }
+                                else { <label class="form-field"><span>Service Erlang mean</span><input class="field-control" type="number" step="any" @bind="_calcServiceErlangMean" /></label><label class="form-field"><span>Service Erlang shape</span><input class="field-control" type="number" min="1" @bind="_calcServiceShape" /></label> }
+                            }
+                            <label class="form-field"><span>Random seed (optional)</span><input class="field-control" type="number" step="1" @bind="_calcSeed" placeholder="Leave blank for a random run" /></label>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(_calculatorStatus))
+                    {
+                        <div class="notice @_calculatorStatusKind">@_calculatorStatus</div>
+                    }
+                    <button class="button primary run-button" @onclick="CalculateQueue">Calculate queue <span>→</span></button>
+                </section>
+
+                @if (_calculatorResult is not null || _calculatorSimulation is not null)
+                {
+                    <section class="card">
+                        <div class="section-heading"><div><span class="eyebrow">CALCULATION OUTPUT</span><h2>Results</h2></div></div>
+                        @if (_calculatorMetrics is not null)
+                        {
+                            <div class="metric-grid">
+                                @for (int index = 0; index < CalculatorMetricValues.Count; index++)
+                                {
+                                    <div class="metric-card"><span>@CalculatorMetricLabels[index]</span><strong>@CalculatorMetricValues[index]</strong></div>
+                                }
+                            </div>
+                            <MiniChart Title="Queue performance metrics" XLabel="Metric index" YLabel="Value" Points="CalculatorMetricsPoints" Bars="true" />
+                        }
+                        @if (_calculatorResult is not null)
+                        {
+                            <div class="result-note">
+                                <strong>@_calculatorResult.Model</strong> · λ @_calculatorResult.Lambda.ToString("F4", CultureInfo.InvariantCulture)/min · μ @_calculatorResult.Mu.ToString("F4", CultureInfo.InvariantCulture)/min/server
+                                <p>Formula note: @_calculatorResult.FormulaNote</p>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(_calculatorReport)) { <pre class="formula-note">@_calculatorReport</pre> }
+                    </section>
+                    @if (_calculatorSimulation is not null)
+                    {
+                        <div class="two-column">
+                            <MiniChart Title="Customer inter-arrival-time frequency" XLabel="Bin lower bound (min)" YLabel="Customers" Points="CalculatorArrivalHistogram" Bars="true" />
+                            <MiniChart Title="Customer service-time frequency" XLabel="Bin lower bound (min)" YLabel="Customers" Points="CalculatorServiceHistogram" Bars="true" />
+                        </div>
+                        <MiniChart Title="Queue length over time" XLabel="Time (minutes)" YLabel="Customers waiting" Points="CalculatorQueuePoints" />
+                        <GanttChart Result="_calculatorSimulation" />
+                        <ResultTable Title="Customer arrival, waiting, service and departure results"
+                                     Columns="@(new[] { "Customer", "Arrival", "Wait", "Service start", "Service", "Departure", "System time", "Server" })"
+                                     Rows="CalculatorCustomerRows" />
+                    }
+                }
+            </section>
+        }
+        else
+        {
+            <section class="page-section simulator-page">
+                <div class="page-heading">
+                    <span class="eyebrow">DISCRETE-EVENT SIMULATION · ORIGINAL C# ENGINE</span>
+                    <h1>Queueing Model Stochastic Simulation</h1>
+                    <p>Configure the model, distributions, and scheduling options.</p>
+                </div>
+
+                <section class="card">
+                    <div class="section-heading"><div><span class="step-number">01</span><span class="eyebrow">MODEL</span><h2>Simulation configuration</h2></div></div>
+                    <div class="form-grid">
+                        <label class="form-field"><span>Queueing model</span><select class="field-control" @bind="_simModel" @bind:after="SimulatorModelChanged"><option value="MM">M/M/c</option><option value="MG">M/G/c</option><option value="GG">G/G/c</option></select></label>
+                        <label class="form-field"><span>Number of servers (1–10)</span><input class="field-control" type="number" min="1" max="10" @bind="_simServers" @bind:after="SimulatorSettingsChanged" /></label>
+                        @if (_simModel == "GG")
+                        {
+                            <label class="form-field"><span>Customers to generate (1–150)</span><input class="field-control" type="number" min="1" max="150" @bind="_simCustomers" @bind:after="SimulatorSettingsChanged" /></label>
+                        }
+                        <label class="form-field"><span>Servers start at (minutes)</span><input class="field-control" type="number" min="0" max="1440" step="any" @bind="_simServerStart" @bind:after="SimulatorSettingsChanged" /></label>
+                    </div>
+                </section>
+
+                @if (_simModel == "GG")
+                {
+                    <section class="card">
+                        <div class="section-heading"><div><span class="step-number">02</span><span class="eyebrow">ARRIVALS</span><h2>Arrival distribution</h2></div></div>
+                        <div class="form-grid">
+                            <label class="form-field"><span>G/G/c arrival distribution</span><select class="field-control" @bind="_simArrivalDistribution" @bind:after="SimulatorSettingsChanged"><option value="U">Uniform</option><option value="N">Normal</option></select></label>
+                            @if (_simArrivalDistribution == "U")
+                            {
+                                <label class="form-field"><span>Uniform arrival minimum</span><input class="field-control" type="number" step="any" min="0" @bind="_simArrivalMin" @bind:after="SimulatorSettingsChanged" /></label>
+                                <label class="form-field"><span>Uniform arrival maximum</span><input class="field-control" type="number" step="any" min="0" @bind="_simArrivalMax" @bind:after="SimulatorSettingsChanged" /></label>
+                            }
+                            else
+                            {
+                                <label class="form-field"><span>Normal arrival mean</span><input class="field-control" type="number" step="any" min="0.01" @bind="_simArrivalMean" @bind:after="SimulatorSettingsChanged" /></label>
+                                <label class="form-field"><span>Normal arrival standard deviation</span><input class="field-control" type="number" step="any" min="0" @bind="_simArrivalStd" @bind:after="SimulatorSettingsChanged" /></label>
+                            }
+                        </div>
+                    </section>
+                }
+                else
+                {
+                    <section class="card compact-note">
+                        <div class="section-heading"><div><span class="step-number">02</span><span class="eyebrow">ARRIVALS</span><h2>Poisson arrival process</h2></div></div>
+                        <label class="form-field"><span>M-arrival rate λ (customers/minute)</span><input class="field-control" type="number" step="any" min="0.002" @bind="_simArrivalRate" @bind:after="SimulatorSettingsChanged" /></label>
+                        <p class="helper-text">M arrivals use the existing Poisson lookup table; the lookup rows determine the generated customer count.</p>
+                    </section>
+                }
+
+                <section class="card">
+                    <div class="section-heading"><div><span class="step-number">03</span><span class="eyebrow">SERVICE</span><h2>Service distribution</h2></div></div>
+                    @if (_simModel == "MM")
+                    {
+                        <label class="form-field"><span>M-service rate μ (services/minute)</span><input class="field-control" type="number" step="any" min="0.002" @bind="_simServiceRate" @bind:after="SimulatorSettingsChanged" /></label>
+                        <p class="helper-text">M service uses the original exponential service-time formula.</p>
+                    }
+                    else
+                    {
+                        <div class="form-grid">
+                            <label class="form-field"><span>G-service distribution</span><select class="field-control" @bind="_simServiceDistribution" @bind:after="SimulatorSettingsChanged"><option value="U">Uniform</option><option value="N">Normal</option></select></label>
+                            @if (_simServiceDistribution == "U")
+                            {
+                                <label class="form-field"><span>Uniform service minimum</span><input class="field-control" type="number" step="any" min="0" @bind="_simServiceMin" @bind:after="SimulatorSettingsChanged" /></label>
+                                <label class="form-field"><span>Uniform service maximum</span><input class="field-control" type="number" step="any" min="0" @bind="_simServiceMax" @bind:after="SimulatorSettingsChanged" /></label>
+                            }
+                            else
+                            {
+                                <label class="form-field"><span>Normal service mean</span><input class="field-control" type="number" step="any" min="0.01" @bind="_simServiceMean" @bind:after="SimulatorSettingsChanged" /></label>
+                                <label class="form-field"><span>Normal service standard deviation</span><input class="field-control" type="number" step="any" min="0" @bind="_simServiceStd" @bind:after="SimulatorSettingsChanged" /></label>
+                            }
+                        </div>
+                    }
+                </section>
+
+                <section class="card">
+                    <div class="section-heading"><div><span class="step-number">04</span><span class="eyebrow">SCHEDULING</span><h2>Scheduling configuration</h2></div></div>
+                    <div class="form-grid">
+                        <label class="form-field"><span>Scheduling discipline</span><select class="field-control" @bind="SimulatorPrioritySelection" @bind:after="SimulatorSettingsChanged"><option value="false">FIFO / non-priority</option><option value="true">Priority</option></select></label>
+                        @if (_simPriority)
+                        {
+                            <label class="form-field"><span>Priority service behavior</span><select class="field-control" @bind="SimulatorPreemptiveSelection" @bind:after="SimulatorSettingsChanged"><option value="false">Non-preemptive</option><option value="true">Preemptive resume</option></select></label>
+                        }
+                    </div>
+                    @if (_simPriority) { <p class="helper-text">The original engine assigns priorities 1–3 at random (1 is highest); equal priorities retain arrival order.</p> }
+                </section>
+
+                <section class="card run-card">
+                    <div class="section-heading"><div><span class="step-number">05</span><span class="eyebrow">RUN</span><h2>Run simulation</h2></div></div>
+                    @if (SimulatorPreview is { } preview)
+                    {
+                        <div class="preview-strip">
+                            <span><small>Estimated customers</small><strong>@preview.Customers.ToString("N0", CultureInfo.InvariantCulture)</strong></span>
+                            <span><small>Arrival rate λ</small><strong>@preview.ArrivalRate.ToString("F4", CultureInfo.InvariantCulture)/min</strong></span>
+                            <span><small>Service rate μ</small><strong>@preview.ServiceRate.ToString("F4", CultureInfo.InvariantCulture)/min/server</strong></span>
+                            <span><small>Utilization ρ</small><strong>@preview.Utilization.ToString("P2", CultureInfo.InvariantCulture)</strong></span>
+                            <span class="pill @SimulatorStabilityClass">@SimulatorStability</span>
+                        </div>
+                    }
+                    @if (SimulatorErrors.Count > 0)
+                    {
+                        <div class="notice error">@string.Join(" ", SimulatorErrors)</div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(_simRunStatus)) { <div class="notice @_simRunStatusKind">@_simRunStatus</div> }
+                    <button class="button primary run-button" @onclick="RunSimulation" disabled="@_simRunning">
+                        @(_simRunning ? "Running simulation..." : "Run Simulation")
+                    </button>
+                </section>
+
+                @if (_simResult is not null)
+                {
+                    <section class="card">
+                        <div class="section-heading"><div><span class="step-number">06</span><span class="eyebrow">RESULTS</span><h2>Simulation statistics</h2></div></div>
+                        <pre class="summary-block">@SimulatorSummary</pre>
+                    </section>
+                    <GanttChart Result="_simResult" />
+                    <div class="two-column">
+                        <MiniChart Title="Arrival and departure event timeline — cumulative arrivals" XLabel="Time (minutes)" YLabel="Arrivals" Points="SimulatorArrivals" />
+                        <MiniChart Title="Arrival and departure event timeline — cumulative departures" XLabel="Time (minutes)" YLabel="Departures" Points="SimulatorDepartures" />
+                    </div>
+                    <div class="two-column">
+                        <MiniChart Title="Queue length over time" XLabel="Time (minutes)" YLabel="Customers waiting" Points="SimulatorQueuePoints" />
+                        <MiniChart Title="Server utilization and idle time" Subtitle="Percent utilization per server." XLabel="Server number" YLabel="Utilization (%)" Points="SimulatorUtilization" Bars="true" />
+                    </div>
+                    <div class="two-column">
+                        <MiniChart Title="Arrival-time distribution" XLabel="Inter-arrival bin (minutes)" YLabel="Customers" Points="SimulatorArrivalHistogram" Bars="true" />
+                        <MiniChart Title="Service-time distribution" XLabel="Service bin (minutes)" YLabel="Customers" Points="SimulatorServiceHistogram" Bars="true" />
+                    </div>
+                    <div class="two-column">
+                        <MiniChart Title="Arrival time by customer" XLabel="Customer number" YLabel="Arrival time (minutes)" Points="SimulatorArrivalByCustomer" />
+                        <MiniChart Title="Waiting time by customer" XLabel="Customer number" YLabel="Waiting time (minutes)" Points="SimulatorWaitByCustomer" />
+                    </div>
+                    <div class="two-column">
+                        <MiniChart Title="Turnaround time by customer" XLabel="Customer number" YLabel="Time in system (minutes)" Points="SimulatorTurnaroundByCustomer" />
+                        <MiniChart Title="Average wait by server count" XLabel="Number of servers" YLabel="Average wait (minutes)" Points="SimulatorSweep" />
+                    </div>
+                    <ResultTable Title="Customer-level results"
+                                 Columns="@(new[] { "Customer", "R arrival", "Inter-arrival", "Arrival", "R service", "Service", "Service start", "Departure", "Wait", "Turnaround", "Response", "Priority", "Server(s)" })"
+                                 Rows="SimulatorCustomerRows" />
+                    <ResultTable Title="Service segments" Columns="@(new[] { "Customer", "Server", "Service start", "Service end", "Duration" })" Rows="SimulatorSegmentRows" />
+                    <ResultTable Title="Server-wise performance" Columns="SimulatorServerColumns" Rows="SimulatorServerRows" />
+                    <ResultTable Title="What-if server comparison" Columns="@(new[] { "Servers", "Average wait (min)", "Utilization" })" Rows="SimulatorSweepRows" />
+                    @if (_simResult.PoissonTable is not null)
+                    {
+                        <ResultTable Title="Poisson inter-arrival lookup table (M arrivals)" Columns="@(new[] { "Inter-arrival minutes (x)", "P(x)", "Cumulative probability", "Lookup lower bound" })" Rows="SimulatorPoissonRows" />
+                    }
+                    <section class="card">
+                        <div class="section-heading"><div><span class="eyebrow">RECOMMENDATIONS</span><h2>Recommendations and preemption log</h2></div></div>
+                        @foreach (string recommendation in RecommendationText)
+                        {
+                            <p class="recommendation">@recommendation</p>
+                        }
+                        @if (_simResult.PreemptionLog.Count > 0)
+                        {
+                            <h3 class="subheading">Preemption events</h3>
+                            @foreach (string item in _simResult.PreemptionLog) { <p class="log-line">@item</p> }
+                        }
+                    </section>
+                }
+            </section>
+        }
+    </main>
+</div>

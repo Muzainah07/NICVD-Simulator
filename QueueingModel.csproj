@@ -9,5 +9,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="NICVD.QueueingModel.UI/**/*.cs" />
+    <Compile Remove="NICVD.QueueingModel.Web/**/*.cs" />
+    <Compile Remove="NICVD.QueueingModel.Core/**/*.cs" />
+    <Compile Remove="src/**/*.cs" />
+    <Compile Include="src\Program.cs" />
+    <ProjectReference Include="NICVD.QueueingModel.Core\NICVD.QueueingModel.Core.csproj" />
   </ItemGroup>
 </Project>

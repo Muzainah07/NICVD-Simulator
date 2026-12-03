@@ -25,7 +25,19 @@ internal static class QueueingAnalysisService
 
     public static DashboardSnapshot Load(string csvPath)
     {
-        var (headers, rows) = DataLoader.ReadCsv(csvPath);
+        return LoadData(Path.GetFullPath(csvPath), DataLoader.ReadCsv(csvPath));
+    }
+
+    public static DashboardSnapshot LoadCsv(string csvContent, string sourceName)
+    {
+        return LoadData(sourceName, DataLoader.ReadCsv(new StringReader(csvContent)));
+    }
+
+    private static DashboardSnapshot LoadData(
+        string sourcePath,
+        (string[] Headers, List<string[]> Rows) data)
+    {
+        var (headers, rows) = data;
         int arrivalColumn = FindColumn(headers, "arrival", "min");
         int startColumn = FindColumn(headers, "start", "min");
         int endColumn = FindColumn(headers, "end", "min");
@@ -56,7 +68,7 @@ internal static class QueueingAnalysisService
 
         return new DashboardSnapshot
         {
-            SourcePath = Path.GetFullPath(csvPath),
+            SourcePath = sourcePath,
             PatientTable = CreatePatientTable(headers, rows),
             Patients = patients,
             InterArrivals = interArrivals,

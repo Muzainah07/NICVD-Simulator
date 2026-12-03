@@ -1,0 +1,68 @@
+@namespace NICVD.QueueingModel.Web.Components
+@using QueueingModel
+
+<section class="chart-card">
+    <div class="chart-heading">
+        <h3>@Title</h3>
+        <p>Observed and expected counts from the selected fitted distribution.</p>
+    </div>
+    @if (Fit is null || Fit.Bins.Count == 0)
+    {
+        <div class="chart-empty">No distribution fit is available for this dataset.</div>
+    }
+    else
+    {
+        <div class="chart-scroll">
+            <svg class="data-chart" viewBox="0 0 800 260" role="img" aria-label="@Title">
+                @for (int tick = 0; tick <= 4; tick++)
+                {
+                    double y = Bottom - PlotHeight * tick / 4.0;
+                    <line class="chart-grid" x1="@Left" y1="@N(y)" x2="@Right" y2="@N(y)" />
+                    <ChartText CssClass="chart-tick" X="8" Y="@N(y + 4)">@N(MaxCount * tick / 4.0)</ChartText>
+                }
+                <line class="chart-axis" x1="@Left" y1="@Top" x2="@Left" y2="@Bottom" />
+                <line class="chart-axis" x1="@Left" y1="@Bottom" x2="@Right" y2="@Bottom" />
+                @for (int index = 0; index < Fit.Bins.Count; index++)
+                {
+                    global::QueueingModel.FitBin bin = Fit.Bins[index];
+                    double slot = PlotWidth / Fit.Bins.Count;
+                    double groupWidth = Math.Min(38, slot * .78);
+                    double barWidth = Math.Max(1, groupWidth / 2 - 1);
+                    double observedHeight = Math.Max(0, bin.Observed) / MaxCount * PlotHeight;
+                    double expectedHeight = Math.Max(0, bin.Expected) / MaxCount * PlotHeight;
+                    double center = Left + (index + .5) * slot;
+                    <rect class="fit-observed" x="@N(center - groupWidth / 2)" y="@N(Bottom - observedHeight)" width="@N(barWidth)" height="@N(observedHeight)">
+                        <title>@($"Observed {bin.Observed} in {Bound(bin.Lower)}–{Bound(bin.Upper)}")</title>
+                    </rect>
+                    <rect class="fit-expected" x="@N(center + 1)" y="@N(Bottom - expectedHeight)" width="@N(barWidth)" height="@N(expectedHeight)">
+                        <title>@($"Expected {bin.Expected:F3} in {Bound(bin.Lower)}–{Bound(bin.Upper)}")</title>
+                    </rect>
+                    <ChartText CssClass="chart-tick" X="@N(center)" Y="@N(Bottom + 15)" Anchor="middle">@(index + 1)</ChartText>
+                }
+                <ChartText CssClass="chart-label" X="@N((Left + Right) / 2)" Y="252" Anchor="middle">Analysis bins</ChartText>
+            </svg>
+        </div>
+        <div class="chart-legend"><span><i class="legend-observed"></i>Observed</span><span><i class="legend-expected"></i>Expected</span></div>
+    }
+</section>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public global::QueueingModel.FitResult? Fit { get; set; }
+
+    private const double Left = 56;
+    private const double Right = 784;
+    private const double Top = 24;
+    private const double Bottom = 220;
+    private const double PlotWidth = Right - Left;
+    private const double PlotHeight = Bottom - Top;
+    private double MaxCount => Fit is null || Fit.Bins.Count == 0
+        ? 1
+        : Math.Max(1, Fit.Bins.Max(bin => Math.Max(bin.Observed, bin.Expected)) * 1.12);
+
+    private static string N(double value) => value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    private static string Bound(double value) =>
+        double.IsNegativeInfinity(value) ? "-∞" :
+        double.IsPositiveInfinity(value) ? "+∞" :
+        value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+}

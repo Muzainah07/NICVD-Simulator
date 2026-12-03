@@ -16,6 +16,14 @@ The Windows Forms application opens with the original NICVD OPD landing page. Us
 - **Calculator** — choose M/M/1, M/G/1, G/G/1, M/M/2, M/G/2 or G/G/2; load a compatible CSV or enter mean inter-arrival/service times and coefficients of variation.
 - **Simulator** — run the original C# simulator engine with configurable arrivals, service distributions, server count, FIFO/priority scheduling and preemption. Results include customer rows, service segments, Gantt chart, queue-length chart, server statistics, server-count comparison, Poisson lookup table and recommendations.
 
+## Website
+
+The separate responsive Blazor WebAssembly application reuses the C# analysis,
+calculator, and simulation code and can be deployed as static files to Vercel.
+See [README-WEB.md](README-WEB.md) for local run and deployment instructions.
+The desktop application remains independent and continues to run with the
+command above.
+
 ## CSV format for Calculator
 
 The CSV must have a header row containing columns whose names include `arrival`, `start`, and `end` (for example `Arrival (min)`, `Service Start (min)`, `Service End (min)`). Values must be numeric and arrivals must be in ascending order. The same `patients_130.csv` supplied with the original project is included.
@@ -30,7 +38,9 @@ The CSV must have a header row containing columns whose names include `arrival`,
 
 ## Project layout
 
-- `src/` — original queueing analysis and formulas.
+- `src/` — original queueing analysis and formulas, shared by the desktop and web builds.
+- `NICVD.QueueingModel.Core/` — portable class library for the original analysis formulas.
+- `NICVD.QueueingModel.Web/` — responsive Blazor WebAssembly site and browser visualizations.
 - `NICVD.QueueingModel.UI/Program.cs` — original Windows Forms shell and landing/Analysis screens, with navigation to the added modules.
 - `NICVD.QueueingModel.UI/Calculator*.cs` — Calculator UI and calculations.
 - `NICVD.QueueingModel.UI/SimulatorLogic/` — original simulator C# logic.
