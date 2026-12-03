@@ -16,12 +16,7 @@ public sealed class FitResult
     public bool Fits => Testable && Statistic <= CriticalValue;
 }
 
-/// <summary>
-/// Chi-square goodness-of-fit test (same formulas as the Excel sheet):
-///   bin probability = F(upper) - F(lower),  expected = n * probability,
-///   chi-square = sum (O - E)^2 / E,  df = bins - 1 - (number of estimated parameters).
-/// Bins whose expected count is below 5 are merged with a neighbour.
-/// </summary>
+
 public static class ChiSquareTest
 {
     public const double MinExpected = 5.0;
