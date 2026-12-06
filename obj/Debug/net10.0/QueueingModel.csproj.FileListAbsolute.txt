@@ -12,3 +12,8 @@ C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel
 C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel\obj\Debug\net10.0\QueueingModel.pdb
 C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel\obj\Debug\net10.0\QueueingModel.genruntimeconfig.cache
 C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel\obj\Debug\net10.0\ref\QueueingModel.dll
+C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel\bin\Debug\net10.0\NICVD.QueueingModel.Core.dll
+C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel\bin\Debug\net10.0\NICVD.QueueingModel.Core.pdb
+C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel\obj\Debug\net10.0\QueueingModel.csproj.AssemblyReference.cache
+C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel\obj\Debug\net10.0\QueueingModel.sourcelink.json
+C:\Users\hp 2026\Downloads\Simulator-nicvd\Queueingmodel-Simulator\QueueingModel\obj\Debug\net10.0\Queueing.40EE57D6.Up2Date

@@ -283,7 +283,8 @@ public partial class Home
 
     private string AnalysisSelectionSummary => _analysisData is null
         ? ""
-        : $"Existing analysis selects {ModelName(_analysisData.Decision.Model)} ({_analysisData.Decision.Rule}). Arrival: {_analysisData.ArrivalAnalysis.Verdict}. Service: {_analysisData.ServiceAnalysis.Verdict}. This status reflects the existing selector's result; it is not an independent goodness-of-fit test for each queueing model.";
+        : $"Existing analysis selects {ModelName(_analysisData.Decision.Model)} ({_analysisData.Decision.Rule}). Arrival: {_analysisData.ArrivalAnalysis.Verdict}. Service: {_analysisData.ServiceAnalysis.Verdict}. " +
+          "For whole-minute times with values of at least 1, the analysis also tests the Geometric distribution, the discrete memoryless counterpart of Exponential. If Geometric fits, this application classifies it as M for model selection. This is a modeling assumption, not proof that the underlying continuous-time distribution is exactly Exponential.";
 
     private IReadOnlyList<string> AnalysisMetricValues => AnalysisMetrics is { } metrics
         ? new[] { F(metrics.Rho), F(metrics.Lq), F(metrics.Wq) + " min", F(metrics.W) + " min", F(metrics.L) }
